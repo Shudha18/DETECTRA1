@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID: uuidv4 } = require('node:crypto');
 const {
   SAFETY_ESCALATION_TARGETS,
   SAFETY_ESCALATION_STATUSES,
@@ -94,7 +94,6 @@ const SafetyEscalationSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-SafetyEscalationSchema.index({ escalationId: 1 }, { unique: true });
 SafetyEscalationSchema.index({ status: 1, createdAt: -1 });
 SafetyEscalationSchema.index({ target: 1, status: 1 });
 

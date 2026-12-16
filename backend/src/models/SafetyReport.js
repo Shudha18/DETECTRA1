@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID: uuidv4 } = require('node:crypto');
 
 const SafetyReportSchema = new mongoose.Schema(
   {
@@ -36,7 +36,6 @@ const SafetyReportSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-SafetyReportSchema.index({ reportId: 1 });
 SafetyReportSchema.index({ reportedBy: 1 });
 SafetyReportSchema.index({ type: 1 });
 SafetyReportSchema.index({ status: 1 });

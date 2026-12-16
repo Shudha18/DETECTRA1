@@ -97,7 +97,6 @@ const SafetyProfileSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-SafetyProfileSchema.index({ userId: 1 }, { unique: true });
 SafetyProfileSchema.index({ onboardingStep: 1 });
 
 /**

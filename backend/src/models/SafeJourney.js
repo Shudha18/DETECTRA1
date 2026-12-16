@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID: uuidv4 } = require('node:crypto');
 const {
   SAFE_JOURNEY_STATUSES,
   SAFE_JOURNEY_LOCATION_MODES,
@@ -138,7 +138,6 @@ const SafeJourneySchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-SafeJourneySchema.index({ journeyId: 1 }, { unique: true });
 SafeJourneySchema.index({ userId: 1, status: 1, startedAt: -1 });
 SafeJourneySchema.index({ status: 1, nextCheckInAt: 1 });
 

@@ -6,7 +6,7 @@
  * step. Status is always server-controlled (see WORKFLOW_STATUS_TRANSITIONS).
  */
 const mongoose = require('mongoose');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID: uuidv4 } = require('node:crypto');
 const {
   WORKFLOW_ENTITY_TYPES,
   WORKFLOW_STEP_STATUSES,
@@ -90,7 +90,6 @@ const WorkflowInstanceSchema = new mongoose.Schema(
 );
 
 // Performance indexes — lists are paginated and filtered by these fields.
-WorkflowInstanceSchema.index({ workflowId: 1 });
 WorkflowInstanceSchema.index({ entityType: 1, entityId: 1 });
 WorkflowInstanceSchema.index({ caseId: 1 });
 WorkflowInstanceSchema.index({ status: 1 });

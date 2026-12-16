@@ -1,77 +1,51 @@
 services:
-  # Backend API
   - type: web
-    name: capstone-backend
+    name: detectra-backend
     runtime: node
+    plan: free
     rootDir: backend
-    buildCommand: npm install
-    startCommand: node src/index.js
+    branch: main
+
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+
     envVars:
       - key: NODE_ENV
         value: production
+
+      - key: NODE_VERSION
+        value: "24.24.0"
+
       - key: PORT
-        value: 5005
+        value: "10000"
+
       - key: MONGO_URI
-        sync: false  # Set in Render dashboard
+        sync: false
+
       - key: JWT_SECRET
         sync: false
+
       - key: FIREBASE_SERVICE_ACCOUNT
         sync: false
+
       - key: AI_SERVICE_URL
-        value: http://localhost:5001
+        sync: false
+
       - key: CORS_ORIGINS
         sync: false
+
+      - key: STORAGE_DRIVER
+        value: gridfs
+
+      - key: MAX_FILE_SIZE
+        value: "10485760"
+
       - key: TRUST_PROXY
         value: "true"
-      # Address lookup uses OpenStreetMap Nominatim — no key, no billing. Set a
-      # real contact here so the User-Agent identifies this deployment as the
-      # Nominatim usage policy requires.
+
       - key: NOMINATIM_USER_AGENT
         sync: false
 
-  # Frontend
-  - type: web
-    name: capstone-frontend
-    runtime: node
-    rootDir: frontend
-    buildCommand: npm install && CI=true npm run build
-    startCommand: npx serve -s build -l 3000
-    envVars:
-      - key: REACT_APP_API_URL
-        sync: false  # Set to backend URL
-      - key: REACT_APP_FIREBASE_API_KEY
-        sync: false
-      - key: REACT_APP_FIREBASE_AUTH_DOMAIN
-        sync: false
-      - key: REACT_APP_FIREBASE_PROJECT_ID
-        sync: false
-      - key: REACT_APP_FIREBASE_STORAGE_BUCKET
-        sync: false
-      - key: REACT_APP_FIREBASE_MESSAGING_SENDER_ID
-        sync: false
-      - key: REACT_APP_FIREBASE_APP_ID
-        sync: false
-
-  # AI Service (optional — requires GPU for PaddleOCR)
-  - type: web
-    name: capstone-ai-service
-    runtime: python
-    rootDir: ai-service
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port 5001
-    envVars:
-      - key: PORT
-        value: 5001
-      - key: OLLAMA_BASE_URL
-        sync: false  # Requires Ollama or cloud LLM proxy
-      - key: CORS_ORIGINS
-        value: http://localhost:3000
       - key: LOG_LEVEL
-        value: INFO
-
-# IMPORTANT NOTES:
-# 1. AI service requires PaddleOCR (CPU/GPU) and SentenceTransformers
-# 2. Ollama is required for LLM features (classification, RAG, summarization)
-# 3. For production, consider replacing Ollama with a cloud LLM API
-# 4. All sync: false variables must be set in Render dashboard
-# 5. MongoDB Atlas recommended for production database
+        value: info

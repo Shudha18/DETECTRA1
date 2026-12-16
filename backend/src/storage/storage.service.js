@@ -16,6 +16,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const gridfs = require('./gridfs.driver');
 const logger = require('../utils/logger');
 
 const STORAGE_DRIVER = process.env.STORAGE_DRIVER || 'local';
@@ -31,7 +32,15 @@ function assertSafeRelativePath(relPath) {
     throw new Error('Invalid storage path.');
   }
   const resolved = path.normalize(path.resolve(STORAGE_ROOT, relPath));
-  if (!resolved.startsWith(path.resolve(STORAGE_ROOT))) {
+  const relative = path.relative(
+    path.resolve(STORAGE_ROOT), resolved
+  );
+  if (!relative || relative === '..' ||
+      relative.startsWith('..' + path.sep) ||
+      path.isAbsolute(relative) ||
+      relPath.split('/').some(
+        part => part === '..' || part === '.' || !part
+      )) {
     throw new Error('Invalid storage path.');
   }
   return resolved;
@@ -87,6 +96,9 @@ function save(relPath, buffer) {
   switch (STORAGE_DRIVER) {
     case 'local':
       return saveToLocal(relPath, buffer);
+    case 'gridfs':
+      assertSafeRelativePath(relPath);
+      return gridfs.save(relPath, buffer);
     case 's3':
       // TODO(cloud): implement object-store driver with the same interface
       throw new Error('S3 storage driver not implemented yet.');
@@ -99,6 +111,9 @@ function createReadStream(relPath) {
   switch (STORAGE_DRIVER) {
     case 'local':
       return createReadStreamLocal(relPath);
+    case 'gridfs':
+      assertSafeRelativePath(relPath);
+      return gridfs.createReadStream(relPath);
     default:
       throw new Error(`Unknown storage driver: ${STORAGE_DRIVER}`);
   }
@@ -108,6 +123,9 @@ function createHashStream(relPath) {
   switch (STORAGE_DRIVER) {
     case 'local':
       return createHashStreamLocal(relPath);
+    case 'gridfs':
+      assertSafeRelativePath(relPath);
+      return gridfs.createReadStream(relPath);
     default:
       throw new Error(`Unknown storage driver: ${STORAGE_DRIVER}`);
   }
@@ -117,6 +135,9 @@ function remove(relPath) {
   switch (STORAGE_DRIVER) {
     case 'local':
       return deleteLocal(relPath);
+    case 'gridfs':
+      assertSafeRelativePath(relPath);
+      return gridfs.remove(relPath);
     default:
       throw new Error(`Unknown storage driver: ${STORAGE_DRIVER}`);
   }
@@ -126,6 +147,9 @@ function exists(relPath) {
   switch (STORAGE_DRIVER) {
     case 'local':
       return existsLocal(relPath);
+    case 'gridfs':
+      assertSafeRelativePath(relPath);
+      return gridfs.exists(relPath);
     default:
       return Promise.resolve(false);
   }
@@ -135,6 +159,9 @@ function size(relPath) {
   switch (STORAGE_DRIVER) {
     case 'local':
       return sizeLocal(relPath);
+    case 'gridfs':
+      assertSafeRelativePath(relPath);
+      return gridfs.size(relPath);
     default:
       return Promise.resolve(null);
   }

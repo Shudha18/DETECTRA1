@@ -458,8 +458,8 @@ class AuthService {
       throw Object.assign(new Error('Firebase not configured'), { statusCode: 500 });
     }
 
-    const admin = require('firebase-admin');
-    const decoded = await admin.auth().verifyIdToken(idToken);
+    const { getAuth } = require('firebase-admin/auth');
+    const decoded = await getAuth().verifyIdToken(idToken);
 
     // Find existing MongoDB user by Firebase UID or email
     let user = await User.findOne({ firebaseUid: decoded.uid });
@@ -641,11 +641,11 @@ class AuthService {
     if (!firebaseApp) {
       throw Object.assign(new Error('Firebase not configured'), { statusCode: 500 });
     }
-    const admin = require('firebase-admin');
+    const { getAuth } = require('firebase-admin/auth');
 
     let decoded;
     try {
-      decoded = await admin.auth().verifyIdToken(idToken);
+      decoded = await getAuth().verifyIdToken(idToken);
     } catch (err) {
       throw Object.assign(new Error('Invalid or expired authentication token'), {
         statusCode: 401,

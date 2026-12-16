@@ -28,23 +28,21 @@ const UserSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-UserSchema.index({ email: 1 });
 UserSchema.index({ role: 1 });
-UserSchema.index({ firebaseUid: 1 });
 UserSchema.index({ isActive: 1 });
 UserSchema.index({ createdAt: -1 });
 
-UserSchema.pre('save', async function (next) {
-  if (!this.isModified('password')) return next();
-  // Firebase-owned accounts have no password. Never hash an absent value:
-  // bcrypt.hash(undefined) throws and would make the save fail.
+UserSchema.pre('save', async function () {
+  if (!this.isModified('password')) return;
+
+  // Firebase-owned accounts have no local password.
   if (!this.password) {
     this.password = undefined;
-    return next();
+    return;
   }
+
   const salt = await bcrypt.genSalt(12);
   this.password = await bcrypt.hash(this.password, salt);
-  next();
 });
 
 UserSchema.methods.comparePassword = async function (candidatePassword) {

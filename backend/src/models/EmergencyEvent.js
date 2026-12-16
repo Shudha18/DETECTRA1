@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID: uuidv4 } = require('node:crypto');
 const {
   EMERGENCY_EVENT_TYPES,
   EMERGENCY_EVENT_STATUSES,
@@ -113,7 +113,6 @@ const EmergencyEventSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-EmergencyEventSchema.index({ eventId: 1 }, { unique: true });
 EmergencyEventSchema.index({ reportedBy: 1, createdAt: -1 });
 EmergencyEventSchema.index({ status: 1, priority: 1, createdAt: -1 });
 EmergencyEventSchema.index({ caseCreatedId: 1 });

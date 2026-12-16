@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID: uuidv4 } = require('node:crypto');
 
 const EmergencyContactSchema = new mongoose.Schema(
   {
@@ -17,7 +17,6 @@ const EmergencyContactSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-EmergencyContactSchema.index({ contactId: 1 }, { unique: true });
 EmergencyContactSchema.index({ userId: 1 });
 EmergencyContactSchema.index({ userId: 1, isPrimary: 1 });
 

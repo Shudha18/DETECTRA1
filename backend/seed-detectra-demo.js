@@ -50,15 +50,15 @@ async function createFirebaseUser(email, password, displayName) {
     console.log('  [Firebase] Not configured — skipping Firebase user creation');
     return null;
   }
-  const admin = require('firebase-admin');
+  const { getAuth } = require('firebase-admin/auth');
   try {
-    const fbUser = await admin.auth().createUser({ email, password, displayName, disabled: false });
+    const fbUser = await getAuth().createUser({ email, password, displayName, disabled: false });
     console.log(`  [Firebase] Created: ${email} (${fbUser.uid})`);
     return fbUser.uid;
   } catch (err) {
     if (err.code === 'auth/email-already-exists') {
-      const existing = await admin.auth().getUserByEmail(email);
-      await admin.auth().updateUser(existing.uid, { password });
+      const existing = await getAuth().getUserByEmail(email);
+      await getAuth().updateUser(existing.uid, { password });
       console.log(`  [Firebase] Already existed, password updated: ${email}`);
       return existing.uid;
     }

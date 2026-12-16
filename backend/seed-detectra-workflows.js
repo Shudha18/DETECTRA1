@@ -71,9 +71,9 @@ const SCENARIOS = [
     expect: 'NOT_STARTED',
   },
   {
-    label: 'Evidence forensic path — cloned portal server image (EVD-2026-000023)',
+    label: 'Evidence forensic path — cloned portal server image (EVD-2026-000001)',
     entityType: 'EVIDENCE',
-    find: () => Evidence.findOne({ evidenceNumber: 'EVD-2026-000023' }),
+    find: () => Evidence.findOne({ evidenceNumber: 'EVD-2026-000001' }),
     steps: [
       { action: 'SUBMIT', role: 'SUPER_ADMIN' },
     ],
@@ -89,9 +89,9 @@ const SCENARIOS = [
     expect: 'WAITING_APPROVAL',
   },
   {
-    label: 'Evidence standard — phishing email headers (EVD-2026-000024)',
+    label: 'Evidence standard — phishing email headers (EVD-2026-000002)',
     entityType: 'EVIDENCE',
-    find: () => Evidence.findOne({ evidenceNumber: 'EVD-2026-000024' }),
+    find: () => Evidence.findOne({ evidenceNumber: 'EVD-2026-000002' }),
     steps: [
       { action: 'SUBMIT', role: 'SUPER_ADMIN' },
       { action: 'SEND_BACK', role: 'SENIOR_OFFICER' },
@@ -130,9 +130,9 @@ const SCENARIOS = [
     expect: 'APPROVED',
   },
   {
-    label: 'Evidence standard — CCTV extraction (EVD-2026-000028)',
+    label: 'Evidence standard — CCTV extraction (EVD-2026-000006)',
     entityType: 'EVIDENCE',
-    find: () => Evidence.findOne({ evidenceNumber: 'EVD-2026-000028' }),
+    find: () => Evidence.findOne({ evidenceNumber: 'EVD-2026-000006' }),
     steps: [
       { action: 'SUBMIT', role: 'SUPER_ADMIN' },
       { action: 'CANCEL', role: 'SUPER_ADMIN' },
@@ -235,9 +235,20 @@ async function main() {
   }
 
   console.log('  Seeding workflow instances through the real workflow engine...\n');
-  for (const scenario of SCENARIOS) {
-    await runScenario(scenario, users);
-  }
+  const missingEvidenceIds = [
+    'EVD-2026-000001',
+    'EVD-2026-000002',
+    'EVD-2026-000006'
+];
+
+for (const scenario of SCENARIOS) {
+    if (
+        scenario.entityType === 'EVIDENCE' &&
+        missingEvidenceIds.some(id => scenario.label.includes(id))
+    ) {
+        await runScenario(scenario, users);
+    }
+}
 
   console.log(`\n  Workflow instances: ${created} started, ${skipped} skipped`);
   console.log(`${'='.repeat(60)}\nSeed complete.\n`);

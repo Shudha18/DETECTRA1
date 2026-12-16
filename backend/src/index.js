@@ -43,10 +43,15 @@ const gracefulShutdown = (signal) => {
 
       const mongoose = require('mongoose');
       if (mongoose.connection.readyState !== 0) {
-        mongoose.connection.close(false, () => {
-          logger.info('MongoDB connection closed');
-          process.exit(0);
-        });
+        mongoose.connection.close(false)
+          .then(() => {
+            logger.info('MongoDB connection closed');
+            process.exit(0);
+          })
+          .catch((error) => {
+            logger.error(`MongoDB shutdown error: ${error.message}`);
+            process.exit(1);
+          });
       } else {
         process.exit(0);
       }

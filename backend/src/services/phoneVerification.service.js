@@ -110,7 +110,7 @@ class FirebasePhoneProvider {
    */
   async confirm({ idToken }) {
     // The provider verifies the token signature; it does not mint it.
-    const admin = require('firebase-admin');
+    const { getAuth } = require('firebase-admin/auth');
     const { getFirebaseApp } = require('../config/firebase');
     const app = getFirebaseApp && getFirebaseApp();
     if (!app) {
@@ -133,7 +133,7 @@ class FirebasePhoneProvider {
     try {
       // Signature, audience and expiry are all validated by the Admin SDK, so
       // the phone_number claim below cannot be forged by the client.
-      decoded = await admin.auth(app).verifyIdToken(idToken);
+      decoded = await getAuth(app).verifyIdToken(idToken);
     } catch (err) {
       logger.debug(`Phone verification token rejected: ${err.message}`);
       throw httpError(

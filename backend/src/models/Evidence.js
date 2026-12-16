@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID: uuidv4 } = require('node:crypto');
 const {
   EVIDENCE_TYPES,
   EVIDENCE_STATUSES,
@@ -99,8 +99,6 @@ const EvidenceSchema = new mongoose.Schema(
 );
 
 // Performance indexes (evidence lists are paginated; never load whole files)
-EvidenceSchema.index({ evidenceId: 1 });
-EvidenceSchema.index({ evidenceNumber: 1 });
 EvidenceSchema.index({ caseId: 1 });
 EvidenceSchema.index({ caseId: 1, createdAt: -1 });
 EvidenceSchema.index({ 'fileHash.hash': 1 });

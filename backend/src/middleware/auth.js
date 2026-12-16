@@ -65,8 +65,8 @@ const verifyFirebaseToken = async (req, res, next) => {
       return sendError(res, 'Firebase not configured.', 500);
     }
 
-    const admin = require('firebase-admin');
-    const decodedToken = await admin.auth().verifyIdToken(token);
+    const { getAuth } = require('firebase-admin/auth');
+    const decodedToken = await getAuth().verifyIdToken(token);
 
     const user = await User.findOne({ firebaseUid: decodedToken.uid });
     if (!user) {

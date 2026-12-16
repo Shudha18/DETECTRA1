@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID: uuidv4 } = require('node:crypto');
 const {
   WORKFLOW_STATES,
   DOCUMENT_TYPES,
@@ -281,8 +281,6 @@ const DocumentSchema = new mongoose.Schema(
 );
 
 // Performance indexes (document lists are paginated; never load whole files)
-DocumentSchema.index({ documentId: 1 });
-DocumentSchema.index({ documentNumber: 1 });
 DocumentSchema.index({ caseId: 1 });
 DocumentSchema.index({ caseId: 1, createdAt: -1 });
 DocumentSchema.index({ 'fileHash.hash': 1 });

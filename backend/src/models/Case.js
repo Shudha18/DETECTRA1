@@ -255,7 +255,6 @@ const CaseSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-CaseSchema.index({ caseNumber: 1 });
 CaseSchema.index({ status: 1 });
 CaseSchema.index({ priority: 1 });
 CaseSchema.index({ sensitivity: 1 });

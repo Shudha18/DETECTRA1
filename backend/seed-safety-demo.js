@@ -42,11 +42,11 @@ async function main() {
     throw new Error('Seed aborted: women.user@detectra.com / safety.responder@detectra.com not found. Run seed-detectra-demo.js first.');
   }
 
-  const [events, contacts, journeys] = await Promise.all([
-    EmergencyEvent.countDocuments({}),
-    EmergencyContact.countDocuments({}),
-    SafeJourney.countDocuments({}),
-  ]);
+const [events, contacts, journeys] = await Promise.all([
+    EmergencyEvent.countDocuments({ reportedBy: owner._id }),
+    EmergencyContact.countDocuments({ userId: owner._id }),
+    SafeJourney.countDocuments({ userId: owner._id }),
+]);
   if (events > 0 || contacts > 0 || journeys > 0) {
     LOG(`Already seeded (events=${events}, contacts=${contacts}, journeys=${journeys}). Exiting.`);
     return;
@@ -182,10 +182,10 @@ async function main() {
   await emergencyService.abortJourney(abortedJourney.journeyId, 'Change of plans', ownerCtx, ownerReq);
 
   const finalCounts = await Promise.all([
-    EmergencyEvent.countDocuments({}),
-    EmergencyContact.countDocuments({}),
-    SafeJourney.countDocuments({}),
-  ]);
+    EmergencyEvent.countDocuments({ reportedBy: owner._id }),
+    EmergencyContact.countDocuments({ userId: owner._id }),
+    SafeJourney.countDocuments({ userId: owner._id }),
+]);
   LOG(`Seed complete. events=${finalCounts[0]}, contacts=${finalCounts[1]}, journeys=${finalCounts[2]}`);
 }
 

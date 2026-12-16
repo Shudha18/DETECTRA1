@@ -83,8 +83,8 @@ class UserService {
     const { getFirebaseApp } = require('../config/firebase');
     if (getFirebaseApp()) {
       try {
-        const admin = require('firebase-admin');
-        const firebaseUser = await admin.auth().createUser({
+        const { getAuth } = require('firebase-admin/auth');
+        const firebaseUser = await getAuth().createUser({
           email: normalizedEmail,
           password,
           displayName: name.trim(),
@@ -96,10 +96,10 @@ class UserService {
         // If user already exists in Firebase, fetch the UID
         if (fbError.code === 'auth/email-already-exists') {
           try {
-            const existing = await admin.auth().getUserByEmail(normalizedEmail);
+            const existing = await getAuth().getUserByEmail(normalizedEmail);
             firebaseUid = existing.uid;
             // Update password in Firebase
-            await admin.auth().updateUser(firebaseUid, { password });
+            await getAuth().updateUser(firebaseUid, { password });
             logger.info(`Firebase user already existed, updated password: ${normalizedEmail}`);
           } catch (e2) {
             logger.warn(`Could not resolve existing Firebase user: ${e2.message}`);

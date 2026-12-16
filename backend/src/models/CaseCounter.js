@@ -8,6 +8,5 @@ const CaseCounterSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-CaseCounterSchema.index({ year: 1 });
 
 module.exports = mongoose.model('CaseCounter', CaseCounterSchema);

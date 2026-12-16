@@ -68,3 +68,15 @@ docker-compose.override.yml
 # Service account keys
 serviceAccountKey.json
 firebase-service-account.json
+
+# Local credentials and testing files
+docs/demo-credentials.local.md
+*.bak
+test_witness_statement.pdf
+backend/seed-firebase-users.js
+
+# Local credentials and testing files
+docs/demo-credentials.local.md
+*.bak
+test_witness_statement.pdf
+backend/seed-firebase-users.js
