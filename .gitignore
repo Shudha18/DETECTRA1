@@ -1,0 +1,70 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.staging
+.env.production
+
+# Build outputs
+build/
+dist/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+.venv/
+.env.py/
+.python-version
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Uploads / temp
+uploads/
+uploads/temp/
+
+# Migration backups (raw DB dumps) must never be committed
+backups/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Coverage
+coverage/
+*.lcov
+.history/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Firebase
+*.json.firebase
+*service*account*.json
+
+# Docker
+docker-compose.override.yml
+
+# Service account keys
+serviceAccountKey.json
+firebase-service-account.json
